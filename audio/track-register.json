@@ -1,0 +1,546 @@
+[
+  {
+    "id": "audio-values-01",
+    "zh": "英国价值观、权利与责任",
+    "en": "British values, rights and responsibilities",
+    "duration": "5:26",
+    "file": "01_British_Values_and_Responsibilities.mp3",
+    "sourcePages": [
+      4,
+      5,
+      6,
+      7,
+      70,
+      79
+    ],
+    "section": "Values",
+    "scriptCoverage": {
+      "lessons": 6,
+      "cards": 32,
+      "verification": "script-mapped; speech not independently reviewed"
+    },
+    "handbookTopics": [
+      "1.2",
+      "1.3",
+      "1.4"
+    ]
+  },
+  {
+    "id": "audio-history-early-01",
+    "zh": "早期英国：石器时代至铁器时代",
+    "en": "Early Britain: Stone, Bronze and Iron Ages",
+    "duration": "2:27",
+    "file": "02_Early_Britain_Prehistory.mp3",
+    "sourcePages": [
+      39
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.7"
+    ],
+    "draft": true
+  },
+  {
+    "id": "audio-overview-what-is-the-uk",
+    "zh": "认识英国（部分导学）",
+    "en": "What is the UK? (partial introduction)",
+    "duration": "0:32",
+    "file": "03_What_is_the_UK.mp3",
+    "sourcePages": [
+      9
+    ],
+    "section": "UK",
+    "handbookTopics": [
+      "2.2"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": true,
+    "transcript": [
+      "Great Britain 大不列颠只有英格兰、苏格兰和威尔士，不包括北爱尔兰。马恩岛和海峡群岛是 Crown Dependencies，王室属地。海外领地，例如福克兰群岛，也不属于英国本身。"
+    ]
+  },
+  {
+    "id": "audio-overview-early-britain-romans-to-normans",
+    "zh": "早期英国：罗马人到诺曼人",
+    "en": "Early Britain: Romans to Normans",
+    "duration": "1:19",
+    "file": "04_Early_Britain_Romans_to_Normans.mp3",
+    "sourcePages": [
+      39,
+      40,
+      41,
+      42
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.7"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "公元四十三年，罗马人 Roman Britain 开始征服不列颠。哈德良长城 Hadrian's Wall 位于英格兰北部，标志罗马势力的北部边界。公元四百一十年前后，罗马军队撤离。随后盎格鲁人和撒克逊人建立王国。",
+      "维京人 Vikings 从北欧来到英国。阿尔弗雷德大帝 Alfred the Great 抵抗维京人。苏格兰逐渐形成独立王国。一零六六年，诺曼底的威廉 William the Conqueror 在黑斯廷斯战役获胜，成为英格兰国王。这是中世纪历史的重要转折。"
+    ]
+  },
+  {
+    "id": "audio-overview-middle-ages",
+    "zh": "中世纪",
+    "en": "The Middle Ages",
+    "duration": "1:10",
+    "file": "05_Middle_Ages.mp3",
+    "sourcePages": [
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.5"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "一二一五年，约翰国王接受大宪章 Magna Carta，确立君主也受到法律约束的原则。议会 Parliament 逐渐发展。英格兰控制威尔士，但一三一四年，苏格兰的罗伯特布鲁斯在班诺克本战役获胜，维护了苏格兰的独立。",
+      "十四世纪的黑死病 Black Death 导致劳动力短缺，改变封建社会。一四一五年，亨利五世在阿金库尔战役 Agincourt 战胜法国。一四五五年玫瑰战争开始，一四八五年亨利都铎获胜，开启都铎王朝。"
+    ]
+  },
+  {
+    "id": "audio-overview-tudors-and-stuarts",
+    "zh": "都铎与斯图亚特王朝",
+    "en": "The Tudors and Stuarts",
+    "duration": "1:16",
+    "file": "06_Tudors_and_Stuarts.mp3",
+    "sourcePages": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.6"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "亨利八世 Henry the Eighth 与罗马教廷决裂，建立英格兰教会。伊丽莎白一世是新教君主，一五八八年英格兰击败西班牙无敌舰队。一六零三年，苏格兰国王詹姆斯六世继承英格兰王位，成为詹姆斯一世。两国仍有各自议会。",
+      "一六四二年，国王查理一世和议会之间爆发内战 Civil War。之后英国短暂成为共和国，一六六零年恢复君主制。一六八八年光荣革命 Glorious Revolution 后，一六八九年权利法案限制君主权力，进一步确立议会的重要地位。"
+    ]
+  },
+  {
+    "id": "audio-overview-global-power",
+    "zh": "全球强国",
+    "en": "A global power",
+    "duration": "1:08",
+    "file": "07_Global_Power.mp3",
+    "sourcePages": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.3"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "一七零七年，英格兰与苏格兰的议会联合，成立大不列颠王国。Act of Union。一八零一年，大不列颠与爱尔兰联合。工业革命 Industrial Revolution 带来工厂、蒸汽机、运河和铁路，英国经济迅速变化。",
+      "英国的海外帝国依靠贸易、殖民和军事力量扩张，也涉及奴隶贸易和剥削。美国独立战争失去北美殖民地。拿破仑战争中，纳尔逊和威灵顿分别以特拉法加和滑铁卢战役闻名。十九世纪的改革逐渐扩大选举权。"
+    ]
+  },
+  {
+    "id": "audio-overview-twentieth-century",
+    "zh": "20世纪",
+    "en": "The 20th century",
+    "duration": "1:10",
+    "file": "08_Twentieth_Century.mp3",
+    "sourcePages": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.4"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "第一次世界大战 First World War 从一九一四年到一九一八年。战后，爱尔兰大部分地区成为独立的爱尔兰自由邦，北爱尔兰留在联合王国内。一九二八年，女性与男性获得同等的议会选举权。",
+      "第二次世界大战 Second World War 从一九三九年到一九四五年。温斯顿丘吉尔 Churchill 在战争期间领导英国。战后英国参与建立联合国，社会逐渐转向建设福利制度。这两次战争对英国的国际角色和普通人的生活影响深远。"
+    ]
+  },
+  {
+    "id": "audio-overview-britain-since-1945",
+    "zh": "1945年以来的英国",
+    "en": "Britain since 1945",
+    "duration": "1:05",
+    "file": "09_Britain_since_1945.mp3",
+    "sourcePages": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "section": "History",
+    "handbookTopics": [
+      "3.2"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "一九四五年后，艾德礼政府建立现代福利制度，一九四八年成立国民医疗服务 NHS。战后移民和社会变化使英国人口更加多元。一九七三年英国加入欧洲经济共同体，EEC。",
+      "一九九八年，Good Friday Agreement，耶稣受难日协议，为北爱尔兰和平进程提供框架。二十世纪英国还有很多科技成就，例如弗兰克惠特尔的喷气发动机，弗朗西斯克里克参与发现 DNA 双螺旋结构，蒂姆伯纳斯李发明万维网。"
+    ]
+  },
+  {
+    "id": "audio-overview-arts-and-culture",
+    "zh": "艺术与文化（部分导学）",
+    "en": "Arts and culture (partial introduction)",
+    "duration": "0:41",
+    "file": "10_Arts_and_culture.mp3",
+    "sourcePages": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "section": "Culture",
+    "handbookTopics": [
+      "4.2"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": true,
+    "transcript": [
+      "音乐、艺术与建筑也需要联系名字和作品。Edward Elgar 与古典音乐有关，The Beatles 是著名乐队。画家 Turner 擅长风景，雕塑家 Henry Moore 以现代雕塑闻名，Christopher Wren 设计圣保罗大教堂。"
+    ]
+  },
+  {
+    "id": "audio-overview-customs-and-traditions",
+    "zh": "习俗与传统",
+    "en": "Customs and traditions",
+    "duration": "1:14",
+    "file": "11_Customs_and_traditions.mp3",
+    "sourcePages": [
+      51,
+      52,
+      53
+    ],
+    "section": "Festivals",
+    "handbookTopics": [
+      "4.3"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "圣诞节 Christmas Day 是十二月二十五日，节礼日 Boxing Day 是十二月二十六日。复活节 Easter 没有固定日期。Lent 是复活节前的四旬期。苏格兰跨年庆祝叫 Hogmanay。",
+      "英国也庆祝不同宗教节日，例如 Diwali 排灯节、Hanukkah 光明节、Eid al-Fitr 开斋节和 Vaisakhi。十一月五日是 Bonfire Night，十一月十一日是 Remembrance Day，纪念战争中牺牲的人。"
+    ]
+  },
+  {
+    "id": "audio-overview-leisure",
+    "zh": "休闲",
+    "en": "Leisure",
+    "duration": "1:23",
+    "file": "12_Leisure.mp3",
+    "sourcePages": [
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "section": "Leisure",
+    "handbookTopics": [
+      "4.4"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国人常通过园艺 gardening、阅读、看电影和电视休闲。Allotment 是可租用的公共种植地。传统饮食包括英格兰的烤牛肉，苏格兰的 Haggis，威尔士蛋糕 Welsh cakes，以及北爱尔兰的 Ulster fry。",
+      "电影和电视也是英国文化的一部分。Charlie Chaplin 是默片明星，Nick Park 创作了 Wallace and Gromit。BAFTA 是英国影视奖项。BBC 是英国广播公司。Coronation Street 和 EastEnders 是著名电视连续剧。"
+    ]
+  },
+  {
+    "id": "audio-overview-places-of-interest",
+    "zh": "名胜古迹",
+    "en": "Places of interest",
+    "duration": "1:21",
+    "file": "13_Places_of_interest.mp3",
+    "sourcePages": [
+      59,
+      60,
+      61
+    ],
+    "section": "Landmarks",
+    "handbookTopics": [
+      "4.5"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国著名景点有伦敦塔 Tower of London，议会大厦的伊丽莎白塔 Elizabeth Tower，以及塔内的大钟 Big Ben。London Eye 是伦敦眼。爱丁堡城堡 Edinburgh Castle 位于苏格兰首府。",
+      "威尔士有斯诺登尼亚国家公园 Snowdonia。北爱尔兰有巨人之路 Giant's Causeway。英格兰湖区 Lake District 有温德米尔湖。苏格兰有洛蒙德湖 Loch Lomond。National Trust 保护历史建筑和自然遗产。"
+    ]
+  },
+  {
+    "id": "audio-overview-religion",
+    "zh": "宗教",
+    "en": "Religion",
+    "duration": "1:14",
+    "file": "14_Religion.mp3",
+    "sourcePages": [
+      62,
+      63
+    ],
+    "section": "Religion",
+    "handbookTopics": [
+      "4.6"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国有多种宗教和无宗教信仰的人。英格兰国教 Church of England 的高级神职人员是坎特伯雷大主教 Archbishop of Canterbury。苏格兰教会 Church of Scotland 是长老会传统。威尔士和北爱尔兰没有国教。",
+      "各地守护圣人和日期要对应：英格兰 St George，四月二十三日；苏格兰 St Andrew，十一月三十日；威尔士 St David，三月一日；北爱尔兰 St Patrick，三月十七日。"
+    ]
+  },
+  {
+    "id": "audio-overview-sport",
+    "zh": "体育",
+    "en": "Sport",
+    "duration": "1:15",
+    "file": "15_Sport.mp3",
+    "sourcePages": [
+      64,
+      65,
+      66,
+      67
+    ],
+    "section": "Sport",
+    "handbookTopics": [
+      "4.7"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "伦敦在一九零八、一九四八和二零一二年举办夏季奥运会。Ludwig Guttmann 推动残奥会的发展。Roger Bannister 首次跑进四分钟一英里，Steve Redgrave 是赛艇冠军，Andy Murray 是网球冠军。",
+      "板球的 Ashes 是英格兰与澳大利亚的比赛。橄榄球有 Six Nations 六国赛。Wimbledon 是草地网球赛，The Open 是高尔夫球赛。Grand National 是赛马比赛。这一节要把运动、比赛和著名运动员联系起来。"
+    ]
+  },
+  {
+    "id": "audio-overview-uk-today",
+    "zh": "今日英国",
+    "en": "The UK today",
+    "duration": "1:14",
+    "file": "16_UK_today.mp3",
+    "sourcePages": [
+      68,
+      69,
+      70,
+      71
+    ],
+    "section": "UK",
+    "handbookTopics": [
+      "4.8"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "四个国家的首府分别是 England 的 London，Scotland 的 Edinburgh，Wales 的 Cardiff，Northern Ireland 的 Belfast。英国使用英镑 pound sterling。人口主要集中在城镇。",
+      "英国社会由不同民族、文化和宗教背景的人组成。除了英语，威尔士语 Welsh 和苏格兰盖尔语 Scottish Gaelic 也是英国的传统语言。平等 equality 是现代英国社会的重要原则。"
+    ]
+  },
+  {
+    "id": "audio-overview-development-of-democracy",
+    "zh": "英国民主制度的发展",
+    "en": "The development of British democracy",
+    "duration": "0:59",
+    "file": "17_Development_of_democracy.mp3",
+    "sourcePages": [
+      73
+    ],
+    "section": "Government",
+    "handbookTopics": [
+      "5.2"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国是议会民主制 parliamentary democracy。大宪章之后，议会逐渐发展。十九世纪的宪章派 Chartists 要求扩大男性投票权、秘密投票、平等选区和议员领取报酬等改革。",
+      "一九一八年，更多男性以及部分女性获得选举权。一九二八年，男女获得同等选举权。一九六九年，议会选举投票年龄降到十八岁。民主制度是经过长期改革逐渐建立起来的。"
+    ]
+  },
+  {
+    "id": "audio-overview-british-constitution",
+    "zh": "英国宪法",
+    "en": "The British constitution",
+    "duration": "1:15",
+    "file": "18_British_constitution.mp3",
+    "sourcePages": [
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "section": "Parliament",
+    "handbookTopics": [
+      "5.3"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国实行君主立宪制 constitutional monarchy。君主是国家元首，民选政府负责政策。宪法不是一部单独的成文文件。议会 Parliament 由君主、下议院 House of Commons 和上议院 House of Lords 组成。",
+      "下议院议员称为 MP，由各选区选举产生。上议院审议法案。Speaker 是下议院议长，公正主持辩论。如果议员席位空缺，会举行补选 by-election。英国议会选举中，获得最多选票的候选人当选。"
+    ]
+  },
+  {
+    "id": "audio-overview-fundamental-principles",
+    "zh": "基本原则",
+    "en": "Fundamental principles",
+    "duration": "1:08",
+    "file": "19_Fundamental_principles.mp3",
+    "sourcePages": [
+      79,
+      80,
+      81
+    ],
+    "section": "Law",
+    "handbookTopics": [
+      "5.4"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国的基本原则包括法治 rule of law、民主 democracy、个人自由和对不同信仰的尊重。Human Rights Act 一九九八年人权法把欧洲人权公约中的权利纳入英国法律体系。",
+      "居民需要遵守法律。Income tax 是所得税，National Insurance 是国民保险缴款。公共服务依靠税收等收入提供资金。道路驾驶需要遵守安全规则。具体税务和驾照规定可能变化，要以现行官方信息为准。"
+    ]
+  },
+  {
+    "id": "audio-overview-respecting-the-law",
+    "zh": "尊重法律",
+    "en": "Respecting the law",
+    "duration": "1:04",
+    "file": "20_Respecting_the_law.mp3",
+    "sourcePages": [
+      82,
+      83,
+      84,
+      85
+    ],
+    "section": "Law",
+    "handbookTopics": [
+      "5.5"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "英国法律分为刑事和民事。Criminal law 刑法处理犯罪；Civil law 民法处理个人或组织之间的纠纷。Police 警察维护治安和调查犯罪。法治意味着任何人都不能凌驾于法律之上。",
+      "在某些刑事案件中，陪审团 jury 判断被告是否有罪，法官负责法律问题和判决。民事纠纷可能通过民事法院处理。Small claims 小额索赔是较简单的民事索赔程序，各地区的法院制度有所不同。"
+    ]
+  },
+  {
+    "id": "audio-overview-government-and-devolution",
+    "zh": "政府与权力下放",
+    "en": "The government and devolution",
+    "duration": "1:10",
+    "file": "21_Government_and_devolution.mp3",
+    "sourcePages": [
+      86,
+      87,
+      88,
+      89
+    ],
+    "section": "Government",
+    "handbookTopics": [
+      "5.6"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "首相 Prime Minister 领导政府，内阁 Cabinet 由高级部长组成，反对党 Opposition 监督政府。地方议会提供地方公共服务。Devolution 是权力下放，即英国中央议会把部分事务交给苏格兰、威尔士和北爱尔兰。",
+      "苏格兰议会有一百二十九名议员 MSP，北爱尔兰议会有九十名 MLA。威尔士旧教材写六十名议员，从二零二六年选举起增加到九十六名。三地仍属于英国，国防和外交主要由英国中央政府负责。"
+    ],
+    "updateSource": "https://senedd.wales/how-we-work/about-members-of-the-senedd/how-are-members-of-the-senedd-elected/"
+  },
+  {
+    "id": "audio-overview-international-institutions",
+    "zh": "英国与国际机构",
+    "en": "The UK and international institutions",
+    "duration": "1:05",
+    "file": "22_International_institutions.mp3",
+    "sourcePages": [
+      90,
+      91,
+      92
+    ],
+    "section": "International",
+    "handbookTopics": [
+      "5.7"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "Commonwealth 英联邦是独立国家自愿参与的合作组织。United Nations 联合国于二战后成立，英国是安全理事会常任理事国。NATO 北约是一个集体防御联盟。",
+      "Council of Europe 欧洲委员会推动人权保护，它不同于 European Union 欧盟。英国在二零二零年一月三十一日正式退出欧盟，这就是 Brexit。不同国际机构的目的不同，要区分名称。"
+    ]
+  },
+  {
+    "id": "audio-overview-role-in-community",
+    "zh": "你在社区中的角色",
+    "en": "Your role in the community",
+    "duration": "0:58",
+    "file": "23_Role_in_community.mp3",
+    "sourcePages": [
+      93,
+      94,
+      95
+    ],
+    "section": "Community",
+    "handbookTopics": [
+      "5.8"
+    ],
+    "draft": true,
+    "overview": true,
+    "partial": false,
+    "transcript": [
+      "在英国生活，不只是享有权利，也要对家庭和社区负责。做一个好邻居，尊重他人的隐私和不同背景。可以通过学校、地方活动以及社区组织参与公共生活。",
+      "Volunteering 是志愿服务，通常不领取报酬。慈善机构例如 Age UK 帮助老年人，NSPCC 保护儿童，Shelter 帮助面临住房困难的人。也可通过献血、环境保护和社区活动贡献自己的力量。"
+    ]
+  }
+]
