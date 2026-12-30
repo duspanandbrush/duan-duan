@@ -1,0 +1,68 @@
+name: Azure speech - bilingual audition
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Render one bilingual MP3 (no deployment)
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from xml.sax.saxutils import escape
+          key = os.environ.get("SPEECH_KEY", "")
+          region = os.environ.get("SPEECH_REGION", "").strip().lower()
+          if not key or not re.fullmatch(r"[a-z0-9]+", region):
+              raise SystemExit("Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in repository Actions secrets.")
+          segments = [
+              ("zh-CN-XiaoxiaoMultilingualNeural", "我们先弄清楚三个容易混淆的名称。我们平时说的英国，正式名称是联合王国。英文简称是"),
+              ("en-GB-SoniaNeural", "the United Kingdom, or the UK."),
+              ("zh-CN-XiaoxiaoMultilingualNeural", "英国由四个国家组成，分别是英格兰、苏格兰、威尔士和北爱尔兰。"),
+              ("en-GB-SoniaNeural", "England, Scotland, Wales and Northern Ireland."),
+              ("zh-CN-XiaoxiaoMultilingualNeural", "大不列颠指的是英格兰、苏格兰和威尔士，不包括北爱尔兰。它的英文名称是"),
+              ("en-GB-SoniaNeural", "Great Britain."),
+              ("zh-CN-XiaoxiaoMultilingualNeural", "所以，英格兰只是英国的一部分。考试时，要分清这三个名称。"),
+          ]
+          for voice, text in segments:
+              assert voice in {"zh-CN-XiaoxiaoMultilingualNeural", "en-GB-SoniaNeural"}
+          body = "".join(f'<voice name="{voice}"><prosody rate="-8%">{escape(text)}</prosody><break time="250ms"/></voice>' for voice,text in segments)
+          ssml = '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN">' + body + '</speak>'
+          ET.fromstring(ssml)
+          request = urllib.request.Request(
+              f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+              data=ssml.encode("utf-8"),
+              headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                       "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3",
+                       "User-Agent": "I-Can-Azure-Audition"},
+              method="POST")
+          try:
+              with urllib.request.urlopen(request, timeout=90) as response:
+                  audio = response.read()
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f"Azure synthesis failed (HTTP {exc.code}); verify resource region, key and F0 quota.") from None
+          if len(audio) < 1000 or not (audio.startswith(b"ID3") or (audio[0] == 255 and audio[1] & 224 == 224)):
+              raise SystemExit("Response was not a valid-looking MP3.")
+          out = pathlib.Path("audition")
+          out.mkdir()
+          (out / "I_Can_Azure_bilingual_sample.mp3").write_bytes(audio)
+          (out / "transcript.txt").write_text("\n".join(f"{v}: {t}" for v,t in segments), encoding="utf-8")
+          print(f"Saved {len(audio)} audio bytes; listen and confirm pronunciation before release.")
+          PY
+      - name: Verify MP3
+        run: |
+          if command -v ffprobe >/dev/null; then
+            ffprobe -v error -show_entries format=duration -of default=nw=1 audition/I_Can_Azure_bilingual_sample.mp3
+            ffmpeg -v error -i audition/I_Can_Azure_bilingual_sample.mp3 -f null -
+          fi
+      - name: Save audition for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: I-Can-Azure-bilingual-audition
+          path: audition/
+          retention-days: 7
