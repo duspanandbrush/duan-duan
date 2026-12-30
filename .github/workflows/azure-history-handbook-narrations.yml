@@ -1,0 +1,76 @@
+name: Azure speech - remaining history handbook narrations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/azure-history-handbook-narrations.yml'
+permissions:
+  contents: write
+concurrency:
+  group: azure-history-handbook-narrations
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verification tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Render ordered handbook narration
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/render_history_handbook_narrations.py
+      - name: Existing mobile regression
+        run: node scripts/azure-audio-smoke.cjs index.html
+      - name: Validate six history players
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/story-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            try {
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errs=[];page.on('pageerror',e=>errs.push(e.message));
+              const fs=require('fs');
+              const expected=[['3.7','early-britain',['Stonehenge','Domesday Book']],['3.5','middle-ages',['Magna Carta','Agincourt','Wars of the Roses']],['3.6','tudors-stuarts',['James the First','Glorious Revolution']],['3.3','global-power',['Act of Union','Industrial Revolution','suffragettes']],['3.4','twentieth-century',['First World War','Northern Ireland','D-Day']],['3.2','britain-since-1945',['Beveridge Report','NHS','Good Friday Agreement','Brexit']]];
+              for(const [id,slug,terms] of expected){
+                await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+                await page.locator('[data-handbook-id="'+id+'"]').click();
+                const players=page.locator('.episode-player');
+                if(await players.count()!==1) throw Error('Expected one primary narration for '+id);
+                const p=players.first();
+                const src=await p.getAttribute('src');
+                if(!src.endsWith('/audio/azure-story-v1/'+slug+'.mp3')) throw Error('Wrong audio source '+id);
+                const duration=await p.evaluate(a=>new Promise((resolve,reject)=>{a.addEventListener('loadedmetadata',()=>resolve(a.duration),{once:true});a.addEventListener('error',()=>reject(Error('MP3 load failed')),{once:true});a.preload='metadata';a.load();setTimeout(()=>reject(Error('MP3 metadata timeout')),15000);}));
+                const manifest=JSON.parse(fs.readFileSync('audio/azure-story-v1/'+slug+'.json','utf8'));
+                if(!(duration>120)||Math.abs(duration-manifest.track.seconds)>4)throw Error('Chapter duration invalid '+id);
+                const text=await page.locator('.audio-transcript').textContent();
+                for(const term of terms)if(!text.includes(term))throw Error('Missing transcript term: '+term);
+                if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile overflow '+id);
+                console.log('PASS '+id+' '+slug+', '+duration.toFixed(1)+' seconds, transcript and mobile rendering.');
+              }
+              if(errs.length)throw Error(errs.join('; '));
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload technical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-handbook-narrations-validation
+          path: audio/azure-story-v1/*.json
+      - name: Store review candidate not live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html audio/azure-story-v1
+          git commit -m "Verified remaining history handbook narrations"
+          git push origin HEAD:refs/heads/azure-history-handbook-narrations
