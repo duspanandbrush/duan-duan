@@ -77,7 +77,7 @@ new=new.replace(anchor,"if(track.handbookNarration)card.append(nodes('p','small 
 for name in ['COURSE','KNOWLEDGE','LESSON_AUDIO']:
     assert const(new,name)[0]==const(html,name)[0]
 for k in ['woxing_learning_v1','woxing_courses_v2','lazycow_handbook_beta_v1','woxing_english_voice_v1']:assert new.count(k)==html.count(k)
-for n,s in enumerate(re.findall(r'<script\\b[^>]*>(.*?)</script>',new,re.S|re.I)):
+for n,s in enumerate(re.findall(r'<script\b[^>]*>(.*?)</script>',new,re.S|re.I)):
     if s.strip():
         with tempfile.NamedTemporaryFile(suffix='.js',mode='w',encoding='utf-8') as f:
             f.write(s);f.flush();subprocess.run(['node','--check',f.name],check=True)
