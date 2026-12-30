@@ -1,0 +1,70 @@
+name: Azure speech - Early Britain handbook narration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/azure-early-britain-story.yml'
+permissions:
+  contents: write
+concurrency:
+  group: azure-early-britain-story
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verification tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Render ordered handbook narration
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/render_early_britain_story.py
+      - name: Existing mobile regression
+        run: node scripts/azure-audio-smoke.cjs index.html
+      - name: Validate new Early Britain player
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/story-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            try {
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errs=[];page.on('pageerror',e=>errs.push(e.message));
+              await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+              await page.locator('[data-handbook-id="3.7"]').click();
+              const players=page.locator('.episode-player');
+              if(await players.count()!==1) throw Error('Expected one primary chapter narration');
+              const p=players.first();
+              const src=await p.getAttribute('src');
+              if(!src.endsWith('/audio/azure-story-v1/early-britain.mp3'))throw Error('Wrong chapter audio source');
+              const duration=await p.evaluate(a=>new Promise((resolve,reject)=>{a.addEventListener('loadedmetadata',()=>resolve(a.duration),{once:true});a.addEventListener('error',()=>reject(Error('MP3 load failed')),{once:true});a.preload='metadata';a.load();setTimeout(()=>reject(Error('MP3 metadata timeout')),15000);}));
+              if(!(duration>120))throw Error('Chapter duration invalid');
+              const text=await page.locator('.audio-transcript').textContent();
+              for(const term of ['Stonehenge','Hadrian','Sutton Hoo','Danelaw','Domesday Book'])if(!text.includes(term))throw Error('Missing transcript term: '+term);
+              if(errs.length)throw Error(errs.join('; '));
+              console.log('PASS single chapter MP3, '+duration.toFixed(1)+' seconds, complete chronological transcript and mobile rendering.');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload technical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: early-britain-story-validation
+          path: audio/azure-story-v1/early-britain.json
+      - name: Store review candidate not live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html audio/azure-story-v1
+          git commit -m "Verified Early Britain handbook narration"
+          git push origin HEAD:refs/heads/azure-early-britain-story
