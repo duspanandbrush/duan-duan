@@ -1,0 +1,42 @@
+[
+  {
+    "id": "3.5",
+    "slug": "middle-ages",
+    "duration": "9:52",
+    "seconds": 591.936,
+    "bytes": 7103564,
+    "parts": 5
+  },
+  {
+    "id": "3.6",
+    "slug": "tudors-stuarts",
+    "duration": "16:32",
+    "seconds": 991.68,
+    "bytes": 11900492,
+    "parts": 8
+  },
+  {
+    "id": "3.3",
+    "slug": "global-power",
+    "duration": "20:49",
+    "seconds": 1249.2,
+    "bytes": 14990732,
+    "parts": 9
+  },
+  {
+    "id": "3.4",
+    "slug": "twentieth-century",
+    "duration": "8:57",
+    "seconds": 537.336,
+    "bytes": 6448364,
+    "parts": 5
+  },
+  {
+    "id": "3.2",
+    "slug": "britain-since-1945",
+    "duration": "15:45",
+    "seconds": 944.88,
+    "bytes": 11338892,
+    "parts": 8
+  }
+]
