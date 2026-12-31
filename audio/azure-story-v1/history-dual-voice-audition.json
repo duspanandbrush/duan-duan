@@ -1,0 +1,123 @@
+{
+  "duration_seconds": 108.095,
+  "voices": [
+    "zh-CN-XiaoxiaoMultilingualNeural",
+    "en-GB-SoniaNeural"
+  ],
+  "segments": 23,
+  "edge_silence_removed_seconds": 16.56,
+  "boundaries": [
+    {
+      "time": 7.39,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 8.155,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 26.05,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 27.295,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 32.655,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 33.91,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 44.0,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 45.145,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 45.86,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 46.955,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 53.23,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 54.585,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 60.89,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 62.515,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 68.725,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 69.63,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 77.065,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 78.13,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 81.075,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 82.46,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 95.24,
+      "voice": "en-GB-SoniaNeural",
+      "gap": 0.075
+    },
+    {
+      "time": 97.985,
+      "voice": "zh-CN-XiaoxiaoMultilingualNeural",
+      "gap": 0.075
+    }
+  ],
+  "sha256": "b62150996257dc8979a6b2e8cd2ae1db7781a648e1795f0fd891efa7d3bd4180",
+  "transcript": "想象一下，几千年前，我们生活的这座岛还没有今天的国家。它的名字叫Britain（不列颠）。那时人们靠狩猎和采集生活。大约六千年前，第一批农民来到这里，他们的祖先来自欧洲东南部。有了农业，人们可以在一个地方定居，建造村落。今天有一处叫Stonehenge（巨石阵）的古老遗迹，还有北部群岛上的一个史前村落，名字叫Skara Brae（斯卡拉布雷），都让我们看到那个时代的人是怎样生活的。\n后来，人们学会使用青铜和铁，进入了两个历史时期，分别叫Bronze Age（青铜时代）和Iron Age（铁器时代）。但这座岛并不是与世隔绝的。公元前五十五年，一位叫Julius Caesar（尤利乌斯·凯撒）的罗马将领曾试图入侵。公元四十三年，罗马皇帝Emperor Claudius（克劳狄乌斯皇帝）开始征服这座岛的大部分地区。当地有一位女王，名叫Boudicca（布狄卡），她曾反抗罗马统治。\n罗马人修建道路和城镇，却没有征服今天的整个Scotland（苏格兰）。北方有一座长城，名字叫Hadrian's Wall（哈德良长城），它见证了罗马帝国在这里的统治。公元四一零年前后，罗马统治结束。随后，三个民族从欧洲北部来到岛上，他们叫Angles, Saxons and Jutes（盎格鲁人、撒克逊人和朱特人）。他们的语言逐渐成为现代英语的基础。这就是为什么，今天我们讲英国的故事，不能只从英国国王开始讲。"
+}
