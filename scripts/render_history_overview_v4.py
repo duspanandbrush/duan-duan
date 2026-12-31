@@ -12,18 +12,21 @@ def render(voice, words):
     global last
     lang='en-GB' if voice==EN else 'zh-CN'
     doc=f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{lang}"><voice name="{voice}"><prosody rate="-8%">{escape(words.strip())}</prosody></voice></speak>'
-    # Preserve the approved WAV path, with one documented lossless raw-PCM fallback if the container is invalid.
-    raw_fallback=False
+    # Use the identical approved audition request first. If Azure returns an invalid
+    # WAV container, use its established MP3 encoding and decode to PCM for the same edge trim.
+    use_mp3=False
     for attempt in range(4):
         time.sleep(max(0,3.5-(time.monotonic()-last)))
         last=time.monotonic()
-        request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':('raw-24khz-16bit-mono-pcm' if raw_fallback else 'riff-24khz-16bit-mono-pcm'),'User-Agent':'I-Can-Dual-Voice-History'},method='POST')
+        fmt='audio-24khz-96kbitrate-mono-mp3' if use_mp3 else 'riff-24khz-16bit-mono-pcm'
+        request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':fmt,'User-Agent':'I-Can-Dual-Voice-Audition'},method='POST')
         try:
             with urllib.request.urlopen(request,timeout=90) as response: data=response.read()
-            if raw_fallback:
-                if data.startswith((b'RIFF',b'RIFX',b'ID3',b'OggS',b'{',b'<')) or len(data)%2:
-                    raise ValueError('Unexpected raw PCM payload')
-                pcm=data
+            if use_mp3:
+                if len(data)<1000 or not (data.startswith(b'ID3') or (data[0]==255 and data[1]&224==224)):
+                    raise ValueError('Invalid MP3 signature or length')
+                result=subprocess.run(['ffmpeg','-v','error','-xerror','-f','mp3','-i','pipe:0','-f','s16le','-ac','1','-ar',str(rate),'pipe:1'],input=data,capture_output=True,check=True)
+                pcm=result.stdout
             else:
                 with wave.open(io.BytesIO(data),'rb') as w:
                     if w.getparams()[:3]!=(1,2,rate):
@@ -36,11 +39,12 @@ def render(voice, words):
             if max(map(abs,samples),default=0)<=85:
                 raise ValueError('Empty or silent PCM')
             return samples
-        except (wave.Error, EOFError, ValueError) as e:
-            if raw_fallback or attempt==3:
+        except (wave.Error, EOFError, ValueError, subprocess.CalledProcessError) as e:
+            print(f'Invalid {fmt} payload for {voice}, {len(data)} bytes: {type(e).__name__}',flush=True)
+            if use_mp3 or attempt==3:
                 raise RuntimeError('Speech audio payload invalid; stopped without publishing') from e
-            print('Invalid WAV container; retrying this segment once in lossless raw PCM',flush=True)
-            raw_fallback=True
+            print('Retrying this one segment in established MP3 format',flush=True)
+            use_mp3=True
         except urllib.error.HTTPError as e:
             if e.code not in (429,500,502,503,504) or attempt==3:raise RuntimeError(f'Azure HTTP {e.code}') from None
             time.sleep(15*(attempt+1))
