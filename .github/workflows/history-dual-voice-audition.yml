@@ -1,0 +1,105 @@
+name: Render dual-voice history audition
+on:
+  push:
+    branches: [history-dual-voice-audition]
+    paths: ['.github/workflows/history-dual-voice-audition.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render and verify independent audition
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 - <<'PY'
+          import os, re, time, urllib.request, urllib.error, wave, array, io, pathlib, subprocess, json, hashlib, math, sys
+          from xml.sax.saxutils import escape
+          
+          # A short, original retelling of the already-existing Early Britain course.
+          story = """想象一下，几千年前，我们生活的这座岛还没有今天的国家。它的名字叫|Britain~不列颠|。那时人们靠狩猎和采集生活。大约六千年前，第一批农民来到这里，他们的祖先来自欧洲东南部。有了农业，人们可以在一个地方定居，建造村落。今天有一处叫|Stonehenge~巨石阵|的古老遗迹，还有北部群岛上的一个史前村落，名字叫|Skara Brae~斯卡拉布雷|，都让我们看到那个时代的人是怎样生活的。
+          后来，人们学会使用青铜和铁，进入了两个历史时期，分别叫|Bronze Age~青铜时代|和|Iron Age~铁器时代|。但这座岛并不是与世隔绝的。公元前五十五年，一位叫|Julius Caesar~尤利乌斯·凯撒|的罗马将领曾试图入侵。公元四十三年，罗马皇帝|Emperor Claudius~克劳狄乌斯皇帝|开始征服这座岛的大部分地区。当地有一位女王，名叫|Boudicca~布狄卡|，她曾反抗罗马统治。
+          罗马人修建道路和城镇，却没有征服今天的整个|Scotland~苏格兰|。北方有一座长城，名字叫|Hadrian's Wall~哈德良长城|，它见证了罗马帝国在这里的统治。公元四一零年前后，罗马统治结束。随后，三个民族从欧洲北部来到岛上，他们叫|Angles, Saxons and Jutes~盎格鲁人、撒克逊人和朱特人|。他们的语言逐渐成为现代英语的基础。这就是为什么，今天我们讲英国的故事，不能只从英国国王开始讲。"""
+          ZH='zh-CN-XiaoxiaoMultilingualNeural'
+          EN='en-GB-SoniaNeural'
+          parts=[]
+          for i, chunk in enumerate(story.split('|')):
+              if not chunk.strip(): continue
+              if i%2:
+                  en,zh=chunk.split('~'); parts.append((EN,en,zh))
+              else: parts.append((ZH,chunk,None))
+          rate=24000
+          key=os.environ['SPEECH_KEY']; region=os.environ['SPEECH_REGION'].strip().lower()
+          assert key and re.fullmatch(r'[a-z0-9]+',region)
+          last=0
+          def render(voice, words):
+              global last
+              lang='en-GB' if voice==EN else 'zh-CN'
+              doc=f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{lang}"><voice name="{voice}"><prosody rate="-8%">{escape(words.strip())}</prosody></voice></speak>'
+              for attempt in range(4):
+                  time.sleep(max(0,3.5-(time.monotonic()-last)))
+                  last=time.monotonic()
+                  request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'riff-24khz-16bit-mono-pcm','User-Agent':'I-Can-Dual-Voice-Audition'},method='POST')
+                  try:
+                      with urllib.request.urlopen(request,timeout=90) as response: data=response.read()
+                      with wave.open(io.BytesIO(data),'rb') as w:
+                          assert w.getparams()[:3]==(1,2,rate)
+                          samples=array.array('h',w.readframes(w.getnframes()))
+                          if sys.byteorder!='little':samples.byteswap()
+                      return samples
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (429,500,502,503,504) or attempt==3:raise RuntimeError(f'Azure HTTP {e.code}') from None
+                      time.sleep(15*(attempt+1))
+              raise RuntimeError('Speech failed')
+          def trim_edges(samples):
+              # Only inspect edge silence, never delete internal phrase pauses.
+              step=rate//100
+              active=[]
+              for i in range(0,len(samples),step):
+                  block=samples[i:i+step]
+                  if max(map(abs,block),default=0)>85:
+                      active.append(i)
+              assert active,'empty speech'
+              guard=int(rate*.055)
+              a=max(0,active[0]-guard)
+              b=min(len(samples),active[-1]+step+guard)
+              return samples[a:b],(a+len(samples)-b)/rate
+          output=array.array('h'); removed=0; boundaries=[]
+          for i,(voice,words,zh) in enumerate(parts):
+              samples=render(voice,words)
+              clip,cut=trim_edges(samples)
+              removed+=cut
+              if i:
+                  # Retain a short intentional pause; a preceding complete sentence gets more breathing room.
+                  prev=parts[i-1][1].strip()
+                  gap=.24 if prev.endswith(('。','！','？')) else .075
+                  output.extend(array.array('h',[0])*round(rate*gap))
+                  boundaries.append({'time':round(len(output)/rate,3),'voice':voice,'gap':gap})
+              output.extend(clip)
+              print(f'PASS segment {i+1}/{len(parts)}: {voice} {len(clip)/rate:.2f}s, trimmed {cut:.2f}s',flush=True)
+          out=pathlib.Path('audio/azure-story-v1'); out.mkdir(parents=True,exist_ok=True)
+          wav=pathlib.Path('/tmp/dual-audition.wav')
+          with wave.open(str(wav),'wb') as w:
+              w.setparams((1,2,rate,0,'NONE','not compressed')); w.writeframes(output.tobytes())
+          target=out/'history-dual-voice-audition.mp3'
+          subprocess.run(['ffmpeg','-v','error','-xerror','-y','-i',str(wav),'-codec:a','libmp3lame','-b:a','96k',str(target)],check=True)
+          subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(target),'-f','null','-'],check=True)
+          duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(target)]))
+          assert 75<duration<180, duration
+          report={'duration_seconds':duration,'voices':[ZH,EN],'segments':len(parts),'edge_silence_removed_seconds':round(removed,2),'boundaries':boundaries,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'transcript':''.join(words+(f'（{zh}）' if zh else '') for _,words,zh in parts)}
+          (out/'history-dual-voice-audition.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print('PASS',duration,'seconds, edge silence removed:',removed,flush=True)
+          PY
+      - name: Publish audition candidate only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/azure-story-v1/history-dual-voice-audition.mp3 audio/azure-story-v1/history-dual-voice-audition.json
+          git commit -m "Add independent dual-voice audition"
+          git push origin HEAD:refs/heads/history-dual-voice-audition
