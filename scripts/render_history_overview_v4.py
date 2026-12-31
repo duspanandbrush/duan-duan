@@ -12,17 +12,35 @@ def render(voice, words):
     global last
     lang='en-GB' if voice==EN else 'zh-CN'
     doc=f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{lang}"><voice name="{voice}"><prosody rate="-8%">{escape(words.strip())}</prosody></voice></speak>'
+    # Preserve the approved WAV path, with one documented lossless raw-PCM fallback if the container is invalid.
+    raw_fallback=False
     for attempt in range(4):
         time.sleep(max(0,3.5-(time.monotonic()-last)))
         last=time.monotonic()
-        request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'riff-24khz-16bit-mono-pcm','User-Agent':'I-Can-Dual-Voice-History'},method='POST')
+        request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':('raw-24khz-16bit-mono-pcm' if raw_fallback else 'riff-24khz-16bit-mono-pcm'),'User-Agent':'I-Can-Dual-Voice-History'},method='POST')
         try:
             with urllib.request.urlopen(request,timeout=90) as response: data=response.read()
-            with wave.open(io.BytesIO(data),'rb') as w:
-                assert w.getparams()[:3]==(1,2,rate)
-                samples=array.array('h',w.readframes(w.getnframes()))
-                if sys.byteorder!='little':samples.byteswap()
+            if raw_fallback:
+                if data.startswith((b'RIFF',b'RIFX',b'ID3',b'OggS',b'{',b'<')) or len(data)%2:
+                    raise ValueError('Unexpected raw PCM payload')
+                pcm=data
+            else:
+                with wave.open(io.BytesIO(data),'rb') as w:
+                    if w.getparams()[:3]!=(1,2,rate):
+                        raise ValueError('Unexpected WAV audio parameters')
+                    pcm=w.readframes(w.getnframes())
+            if len(pcm)%2 or not 2400<=len(pcm)<=rate*2*120:
+                raise ValueError('Invalid PCM length')
+            samples=array.array('h',pcm)
+            if sys.byteorder!='little':samples.byteswap()
+            if max(map(abs,samples),default=0)<=85:
+                raise ValueError('Empty or silent PCM')
             return samples
+        except (wave.Error, EOFError, ValueError) as e:
+            if raw_fallback or attempt==3:
+                raise RuntimeError('Speech audio payload invalid; stopped without publishing') from e
+            print('Invalid WAV container; retrying this segment once in lossless raw PCM',flush=True)
+            raw_fallback=True
         except urllib.error.HTTPError as e:
             if e.code not in (429,500,502,503,504) or attempt==3:raise RuntimeError(f'Azure HTTP {e.code}') from None
             time.sleep(15*(attempt+1))
@@ -74,6 +92,18 @@ parts=json.loads((ROOT/'scripts/history-overview-v3.json').read_text(encoding='u
 assert len(parts)==7
 parsed=[parse(p['text']) for p in parts]
 assert sum(v==EN for p in parsed for v,*_ in p)==217
+# Verify the unchanged story and annotations before any billable synthesis.
+preflight_rows=[]
+preflight_text=[]
+for part in parts:
+    heading=part['zh']+' · '+part['en']
+    preflight_rows.append([{'text':heading}])
+    preflight_text.append(heading)
+    for para in part['text'].split('\n'):
+        row=[{'en':en,'zh':zh} if v==EN else {'text':s} for v,s,en,zh in parse(para)]
+        preflight_rows.append(row)
+        preflight_text.append(''.join(item.get('text',item.get('en','')) for item in row))
+assert preflight_text==previous['transcript'] and preflight_rows==previous['annotatedTranscript']
 key_counts=Counter((v,s.strip()) for part in parsed for v,s,*_ in part if any(c.isalnum() for c in s))
 cache={}
 output=array.array('h');removed=0;boundaries=[];chapters=[];transcript=[];annotated=[]
