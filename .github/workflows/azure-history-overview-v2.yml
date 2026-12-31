@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/azure-history-overview-v2.yml'
+      - 'scripts/render_history_overview_v2.py'
 permissions:
   contents: write
 concurrency:
@@ -13,19 +14,20 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Install verification tools
-        run: |
-          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
+      - name: Install FFmpeg if needed
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Render seven narrated story chapters
         env:
           SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: python3 scripts/render_history_overview_v2.py
+      - name: Install browser verification tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
       - name: Existing mobile regression
         run: node scripts/azure-audio-smoke.cjs index.html
       - name: Validate story, navigation and ten-second controls
