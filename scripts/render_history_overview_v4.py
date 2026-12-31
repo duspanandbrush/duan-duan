@@ -84,7 +84,11 @@ def parse(text):
         if i%2:
             fields=chunk.split('~')
             assert len(fields) in (2,3) and all(fields),fields
-            result.append((EN,fields[-1],fields[0],fields[1]))
+            # Display English and Chinese annotation are separate from spoken English.
+            # The optional third field gives an explicit English reading of regnal numbers.
+            spoken=fields[2] if len(fields)==3 else fields[0]
+            assert re.search(r'[A-Za-z]',spoken) and not re.search(r'[\u3400-\u9fff]',spoken),fields
+            result.append((EN,spoken,fields[0],fields[1]))
         else:
             result.append((ZH,chunk,None,None))
     return result
@@ -99,6 +103,10 @@ parts=json.loads((ROOT/'scripts/history-overview-v3.json').read_text(encoding='u
 assert len(parts)==7
 parsed=[parse(p['text']) for p in parts]
 assert sum(v==EN for p in parsed for v,*_ in p)==217
+assert parse('中文|Britain~不列颠|中文')[1]==(EN,'Britain','Britain','不列颠')
+assert parse('中文|Henry VIII~亨利八世~Henry the Eighth|中文')[1]==(EN,'Henry the Eighth','Henry VIII','亨利八世')
+assert all(re.search(r'[A-Za-z]',s) and not re.search(r'[\u3400-\u9fff]',s) for p in parsed for v,s,*_ in p if v==EN)
+print('PASS preflight: 217 English spoken terms validated; Chinese annotations never sent to English voice',flush=True)
 # Verify the unchanged story and annotations before any billable synthesis.
 preflight_rows=[]
 preflight_text=[]
