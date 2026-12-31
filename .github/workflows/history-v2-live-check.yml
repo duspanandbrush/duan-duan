@@ -1,0 +1,23 @@
+name: Verify live history v2
+on:
+  push:
+    branches: [history-overview-v2-live-check]
+    paths: ['.github/workflows/history-v2-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed HTML and complete audio checksum
+        run: |
+          set -eu
+          base=https://duspanandbrush.github.io/duan-duan
+          curl -fLsS --retry 2 "$base/?verify=history-v2" -o /tmp/live.html
+          grep -q 'history-overview-v2.mp3' /tmp/live.html
+          grep -q 'historyOverviewRevision":2' /tmp/live.html
+          curl -fLsS --retry 2 "$base/audio/azure-story-v1/history-overview-v2.mp3" -o /tmp/live.mp3
+          echo '51a4434a202b89577b6abc1861dc08584e536bc58691d87294c5e4bf769feba6  /tmp/live.mp3' | sha256sum -c -
+          test "$(wc -c < /tmp/live.mp3)" -eq 17822636
+          echo 'PASS public HTML references v2 and full MP3 matches verified 24:45 master'
