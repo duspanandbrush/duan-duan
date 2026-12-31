@@ -1,0 +1,142 @@
+name: Render guided continuous history story
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/azure-history-overview-v3.yml'
+      - 'scripts/render_history_overview_v3.py'
+permissions:
+  contents: write
+concurrency:
+  group: assemble-history-overview-v3
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg if needed
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Render seven narrated story chapters
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/render_history_overview_v3.py
+      - name: Install browser verification tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Existing mobile regression
+        run: node scripts/azure-audio-smoke.cjs index.html
+      - name: Validate story, navigation and ten-second controls
+        run: |
+          set -o pipefail
+          node <<'JS' 2>&1 | tee /tmp/history-overview-check.log
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),http=require('http'),path=require('path');
+          // Serve MP3 byte ranges like an ordinary static web host.
+          const server=http.createServer((req,res)=>{
+            const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+            const root=process.cwd(),file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
+            if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
+            const size=fs.statSync(file).size,types={'.html':'text/html; charset=utf-8','.mp3':'audio/mpeg','.json':'application/json','.svg':'image/svg+xml'};
+            const headers={'Content-Type':types[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes'};
+            let start=0,end=size-1,status=200;
+            const range=req.headers.range;
+            if(range){const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m){res.writeHead(416);return res.end()}
+              if(m[1]){start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]));}else if(m[2])start=Math.max(0,size-Number(m[2]));
+              if(start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}
+              status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+            }
+            headers['Content-Length']=end-start+1;res.writeHead(status,headers);
+            if(req.method==='HEAD')return res.end();
+            const stream=fs.createReadStream(file,{start,end});res.on('close',()=>stream.destroy());stream.pipe(res);
+          });
+          (async()=>{
+            await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(8765,'127.0.0.1',resolve)});
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              const report=JSON.parse(fs.readFileSync('audio/azure-story-v1/history-overview-v3.json','utf8'));
+              await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+              assert.equal(await page.locator('.handbook-tile').count(),26);
+              await page.locator('[data-history-overview=true]').click();console.log('Opened beginner history player');
+              const player=page.locator('.episode-player');
+              assert.equal(await player.count(),1);
+              assert.match(await player.getAttribute('src'),/history-overview-v3\.mp3$/);
+              assert.equal(await player.evaluate(a=>a.loop),false);
+              await player.evaluate(a=>{a.preload='metadata';a.load()});
+              await page.waitForFunction(()=>document.querySelector('.episode-player').readyState>=1,{},{timeout:30000});
+              const seconds=await player.evaluate(a=>a.duration);console.log('Loaded metadata',seconds,report.track.seconds);
+              assert.ok(Math.abs(seconds-report.track.seconds)<5);
+              assert.equal(await page.locator('.history-chapter-jump').count(),7);
+              const starts=await page.locator('.history-chapter-jump').evaluateAll(bs=>bs.map(b=>Number(b.dataset.startSeconds)));
+              assert.deepEqual(starts,report.track.chapters.map(c=>c.startSeconds));
+              assert.equal(starts[0],0);
+              assert.ok(starts.every((v,i)=>i===0||v>starts[i-1]));
+              console.log('Heading timestamps verified',starts);await page.locator('.history-chapter-jump').nth(2).click();
+              await page.waitForFunction(t=>Math.abs(document.querySelector('.episode-player').currentTime-t)<5,starts[2]);
+              console.log('Seek position verified');
+              await page.waitForFunction(()=>!document.querySelector('.episode-player').paused);
+              await page.locator('.audio-toggle').click();
+              await page.waitForFunction(()=>document.querySelector('.episode-player').paused);
+              const at=await player.evaluate(a=>a.currentTime);
+              await page.locator('.audio-back10').click();
+              await page.waitForFunction(t=>Math.abs(document.querySelector('.episode-player').currentTime-t)<1,at-10);
+              await page.locator('.audio-forward10').click();
+              await page.waitForFunction(t=>Math.abs(document.querySelector('.episode-player').currentTime-t)<1,at);
+              await page.locator('.audio-toggle').click();
+              await page.waitForFunction(()=>!document.querySelector('.episode-player').paused);
+              await page.locator('.audio-toggle').click();
+              await page.waitForFunction(()=>document.querySelector('.episode-player').paused);
+              console.log('PASS play/pause and both 10-second controls');
+              await page.locator('details.audio-transcript summary').click();
+              assert.equal(await page.locator('.history-term-note').count(),report.annotatedTermOccurrences);
+              assert.ok(await page.locator('.history-term-en').filter({hasText:'King John'}).count());
+              assert.ok(await page.locator('.history-term-note').filter({hasText:'约翰国王'}).count());
+              assert.doesNotMatch(await page.locator('.audio-transcript').innerText(),/\|[^\n]*~[^\n]*\|/);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              console.log('PASS Chinese annotations and responsive transcript');
+              await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+              await page.locator('[data-complete-history=true]').click();
+              assert.match(await page.locator('.episode-player').getAttribute('src'),/complete-british-history\.mp3$/);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              for(const id of ['3.7','3.5','3.6','3.3','3.4','3.2']){
+                await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+                await page.locator('[data-handbook-id="'+id+'"]').click();
+                assert.equal(await page.locator('.episode-player').count(),1);
+                assert.doesNotMatch(await page.locator('.episode-player').getAttribute('src'),/history-overview/);
+              }
+              assert.deepEqual(errors,[]);
+              console.log('PASS complete '+seconds.toFixed(1)+'s MP3, heading navigation, six separately accessible history sections, mobile layout.');
+            }finally{await browser.close();server.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload technical report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-overview-v3-validation
+          path: |
+            audio/azure-story-v1/history-overview-v3.json
+            /tmp/history-overview-check.log
+      - name: Store verified candidate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html audio/azure-story-v1/history-overview-v3.mp3 audio/azure-story-v1/history-overview-v3.json
+          git commit -m "Publish guided continuous history story with Chinese annotations"
+          git push origin HEAD:refs/heads/history-overview-v3-audio
+      - name: Preserve failure diagnostic only
+        if: failure()
+        run: |
+          if [ -f /tmp/history-overview-check.log ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            cp /tmp/history-overview-check.log history-overview-check.log
+            git add history-overview-check.log
+            git commit -m "History story test diagnostic"
+            git push origin HEAD:refs/heads/history-overview-v3-diagnostics
+          fi
