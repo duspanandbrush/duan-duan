@@ -21,7 +21,10 @@ def render(voice, words):
         fmt='audio-24khz-96kbitrate-mono-mp3' if use_mp3 else 'riff-24khz-16bit-mono-pcm'
         request=urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1',data=doc.encode(),headers={'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':fmt,'User-Agent':'I-Can-Dual-Voice-Audition'},method='POST')
         try:
-            with urllib.request.urlopen(request,timeout=90) as response: data=response.read()
+            with urllib.request.urlopen(request,timeout=90) as response:
+                data=response.read()
+                status=response.status
+                mime=response.headers.get('Content-Type','')
             if use_mp3:
                 if len(data)<1000 or not (data.startswith(b'ID3') or (data[0]==255 and data[1]&224==224)):
                     raise ValueError('Invalid MP3 signature or length')
@@ -40,7 +43,7 @@ def render(voice, words):
                 raise ValueError('Empty or silent PCM')
             return samples
         except (wave.Error, EOFError, ValueError, subprocess.CalledProcessError) as e:
-            print(f'Invalid {fmt} payload for {voice}, {len(data)} bytes: {type(e).__name__}',flush=True)
+            print(f'Invalid {fmt} payload for {voice}, {len(data)} bytes HTTP {status} {mime}: {type(e).__name__}',flush=True)
             if use_mp3 or attempt==3:
                 raise RuntimeError('Speech audio payload invalid; stopped without publishing') from e
             print('Retrying this one segment in established MP3 format',flush=True)
@@ -109,9 +112,82 @@ for part in parts:
         preflight_text.append(''.join(item.get('text',item.get('en','')) for item in row))
 assert preflight_text==previous['transcript'] and preflight_rows==previous['annotatedTranscript']
 key_counts=Counter((v,s.strip()) for part in parsed for v,s,*_ in part if any(c.isalnum() for c in s))
+# Synthesize in small single-language batches, English first to isolate the
+# previously failing voice. Keep the audition's exact SSML, pace and edge trim.
+# Valid clips survive failed jobs via the workflow's private Actions cache.
+cache_dir=ROOT/'.history-v4-validated-clips'
+cache_dir.mkdir(exist_ok=True)
+recipe='audition-v1-24k-mono-8pct-edge85-55ms'
+def clip_file(voice,words):
+    return cache_dir/(hashlib.sha256(json.dumps([recipe,voice,words],ensure_ascii=False).encode()).hexdigest()+'.json')
+def get_cached(voice,words):
+    import base64
+    path=clip_file(voice,words)
+    if not path.exists():return None
+    try:
+        d=json.loads(path.read_text())
+        assert (d['recipe'],d['voice'],d['words'])==(recipe,voice,words)
+        raw=base64.b64decode(d['pcm'],validate=True)
+        assert hashlib.sha256(raw).hexdigest()==d['sha256']
+        assert 2400<=len(raw)<=rate*2*120 and len(raw)%2==0
+        clip=array.array('h',raw)
+        if sys.byteorder!='little':clip.byteswap()
+        assert max(map(abs,clip),default=0)>85
+        assert 0<=d['cut']<=120
+        return clip,d['cut']
+    except (ValueError,KeyError,AssertionError,TypeError):
+        path.unlink()
+        return None
+def save_cached(voice,words,clip,cut):
+    import base64
+    assert len(clip)>=1200 and max(map(abs,clip),default=0)>85
+    raw=clip.tobytes() if sys.byteorder=='little' else array.array('h',clip).tobytes()
+    assert sys.byteorder=='little','cache requires little-endian runner'
+    path=clip_file(voice,words)
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps({'recipe':recipe,'voice':voice,'words':words,
+       'pcm':base64.b64encode(raw).decode(),'sha256':hashlib.sha256(raw).hexdigest(),'cut':cut}))
+    tmp.replace(path)
+
 cache={}
+fresh=0
+reused=0
+batch_size=8
+batches_validated=0
+for voice in (EN,ZH):
+    unique=[k for k in key_counts if k[0]==voice]
+    # The first batch specifically tests the exact previously failing vocabulary
+    # Britain plus other terms; finish no more than this batch on any failure.
+    for off in range(0,len(unique),batch_size):
+        failures=[]
+        batch=unique[off:off+batch_size]
+        print(f'BATCH {voice} {off//batch_size+1}/{math.ceil(len(unique)/batch_size)} ({len(batch)} clips)',flush=True)
+        for k in batch:
+            try:
+                result=get_cached(*k)
+                if result is None:
+                    result=trim_edges(render(*k))
+                    save_cached(*k,*result)
+                    fresh+=1
+                else:reused+=1
+                cache[k]=result
+                print(f'VALID {voice} {k[1][:45]} {len(result[0])/rate:.2f}s',flush=True)
+            except (RuntimeError,AssertionError,ValueError) as e:
+                failures.append(k[1])
+                print(f'FAILED {voice} {k[1][:45]}: {type(e).__name__}',flush=True)
+                # Stop promptly on auth, quota or connection faults; do not
+                # burn the entire batch on a known global service failure.
+                if 'Azure HTTP' in str(e) or 'connection failed' in str(e):break
+        if failures:
+            raise RuntimeError(f'Stopped after isolated batch; {len(failures)} clips failed, {len(cache)} verified; no release')
+        batches_validated+=1
+        print(f'VALIDATED batch {batches_validated}; {len(cache)}/{len(key_counts)} unique clips',flush=True)
+        if off+batch_size<len(unique):time.sleep(5)
+    # Let the sentence/voice service settle before switching language.
+    time.sleep(5)
+assert set(cache)==set(key_counts)
 output=array.array('h');removed=0;boundaries=[];chapters=[];transcript=[];annotated=[]
-requests_used=0;spoken_segments=0;punct_only=0
+requests_used=fresh;spoken_segments=0;punct_only=0
 prev=''
 for chapter_idx,part in enumerate(parts):
     if chapter_idx:
@@ -131,11 +207,7 @@ for chapter_idx,part in enumerate(parts):
             prev=words
             continue
         cache_key=(voice,words)
-        if cache_key in cache:clip,cut=cache[cache_key]
-        else:
-            clip,cut=trim_edges(render(voice,words))
-            requests_used+=1
-            if key_counts[cache_key]>1:cache[cache_key]=(clip,cut)
+        clip,cut=cache[cache_key]
         assert len(clip)>0
         removed+=cut
         if i:
@@ -147,7 +219,7 @@ for chapter_idx,part in enumerate(parts):
         print(f'PASS chapter {chapter_idx+1}, segment {i+1}/{len(parsed[chapter_idx])}: {voice} {len(clip)/rate:.2f}s, trimmed {cut:.2f}s',flush=True)
     print(f'PASS chapter {chapter_idx+1}, elapsed audio {fmt(len(output)/rate)}',flush=True)
 assert spoken_segments+punct_only==sum(map(len,parsed))
-assert requests_used==len(key_counts)
+assert requests_used+reused==len(key_counts)
 assert transcript==previous['transcript'] and annotated==previous['annotatedTranscript'],'narrative differs from approved v3'
 out=ROOT/'audio/azure-story-v1'
 wav=pathlib.Path('/tmp/history-v4.wav')
@@ -159,7 +231,7 @@ subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(target),'-f','null','-'
 seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(target)]))
 assert 600<seconds<2400 and abs(seconds-len(output)/rate)<1,seconds
 track={**previous,'zh':'英国历史故事 · 双语优化正式版','en':'The story of Britain · dual-voice edition','file':target.name,'src':'./audio/azure-story-v1/'+target.name,'duration':fmt(seconds),'seconds':round(seconds,3),'chapters':chapters,'historyOverviewRevision':4,'voice':'Azure Xiaoxiao Multilingual Mandarin + Sonia British English, edge-only silence trimming'}
-report={'track':track,'voices':[ZH,EN],'approvedAudition':'history-dual-voice-audition.mp3','segments':spoken_segments,'synthesisRequests':requests_used,'punctuationOnlyPauses':punct_only,'edgeSilenceRemovedSeconds':round(removed,2),'boundaries':boundaries,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'annotatedTermOccurrences':217,'validation':'All seven v3 story chapters and 217 English annotations preserved exactly; approved dual-voice edge trimming; complete MP3 decoded; prior audio retained.'}
+report={'track':track,'voices':[ZH,EN],'approvedAudition':'history-dual-voice-audition.mp3','segments':spoken_segments,'synthesisRequests':requests_used,'validatedUniqueClips':len(key_counts),'reusedValidatedClips':reused,'validatedBatches':batches_validated,'punctuationOnlyPauses':punct_only,'edgeSilenceRemovedSeconds':round(removed,2),'boundaries':boundaries,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'annotatedTermOccurrences':217,'validation':'All seven v3 story chapters and 217 English annotations preserved exactly; approved dual-voice edge trimming; complete MP3 decoded; prior audio retained.'}
 (out/'history-overview-v4.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 newtracks=[track if t.get('historyOverview') else t for t in tracks]
 new=html[:start]+json.dumps(newtracks,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+html[end:]
