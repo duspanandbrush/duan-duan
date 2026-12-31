@@ -4,7 +4,6 @@ on:
   push:
     branches: [history-overview-v4-audio]
     paths:
-      - '.github/workflows/azure-history-overview-v4.yml'
       - 'scripts/render_history_overview_v4.py'
 permissions:
   contents: write
@@ -19,11 +18,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install FFmpeg if needed
         run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Restore previously validated speech clips
+        uses: actions/cache/restore@v4
+        with:
+          path: .history-v4-validated-clips
+          key: history-v4-audition-batches-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            history-v4-audition-batches-${{ runner.os }}-
       - name: Render seven narrated story chapters
         env:
           SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: python3 scripts/render_history_overview_v4.py
+      - name: Preserve validated clips even if a later batch fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .history-v4-validated-clips
+          key: history-v4-audition-batches-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Install browser verification tools
         run: |
           npm install --no-save --no-package-lock playwright
