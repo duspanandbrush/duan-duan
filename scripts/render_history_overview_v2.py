@@ -29,7 +29,7 @@ def ssml(text):
             body+=f'<voice name="{ZH}"><prosody rate="-8%">{escape(seg["text"].strip())}</prosody></voice>'
     doc='<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN">'+body+'</speak>'
     ET.fromstring(doc)
-    assert len(doc.encode())<64000
+    assert len(doc.encode())<64000 and doc.count('<voice ' )<=45
     return doc.encode()
 def probe(path):
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)]))
@@ -68,7 +68,19 @@ previous=[t for t in tracks if t.get('historyOverview')]
 assert len(previous)==1 and previous[0]['file']=='history-overview.mp3'
 parts=json.loads((ROOT/'scripts/history-overview-v2.json').read_text(encoding='utf-8'))['parts']
 assert len(parts)==7
-for part in parts: ssml(part['text'])
+def blocks(text):
+    # Keep every paragraph intact and stay under Azure's per-request voice-tag cap.
+    result=[]; current=''
+    for para in text.split('\n'):
+        candidate=current+'\n'+para if current else para
+        if len(segments(candidate))>45 and current:
+            result.append(current);current=para
+        else:current=candidate
+    if current:result.append(current)
+    assert '\n'.join(result)==text
+    for block in result:ssml(block)
+    return result
+for part in parts: blocks(part['text'])
 target=out/'history-overview-v2.mp3'
 chapters=[];transcript=[];annotated=[];durations=[]
 def fmt(s):return f'{round(s)//60}:{round(s)%60:02d}'
@@ -76,7 +88,17 @@ with tempfile.TemporaryDirectory() as work:
     temp=pathlib.Path(work)
     files=[temp/f'chapter-{i}.mp3' for i in range(len(parts))]
     def run(i):
-        seconds=render(parts[i],files[i])
+        pieces=blocks(parts[i]['text'])
+        clips=[]
+        for j,block in enumerate(pieces):
+            clip=temp/f'chapter-{i}-part-{j}.mp3'
+            duration=render({'text':block},clip)
+            clips.append(clip)
+            print(f'PASS chapter {i+1}, block {j+1}/{len(pieces)}: {fmt(duration)}',flush=True)
+        listing=temp/f'chapter-{i}-concat.txt'
+        listing.write_text(''.join(f"file '{f.name}'\n" for f in clips))
+        subprocess.run(['ffmpeg','-v','error','-xerror','-y','-f','concat','-safe','1','-i',str(listing),'-c','copy',str(files[i])],check=True)
+        seconds=probe(files[i])
         print(f'PASS chapter {i+1}: {fmt(seconds)}',flush=True)
         return seconds
     with ThreadPoolExecutor(max_workers=2) as executor:
