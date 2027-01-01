@@ -5,6 +5,7 @@ on:
     branches: [history-overview-v5-audio]
     paths:
       - 'scripts/render_history_overview_v5.py'
+      - '.github/workflows/azure-history-overview-v5.yml'
 permissions:
   contents: write
 concurrency:
@@ -109,8 +110,9 @@ jobs:
               assert.ok(await page.locator('.history-term-en').filter({hasText:'King John'}).count());
               assert.ok(await page.locator('.history-term-note').filter({hasText:'约翰国王'}).count());
               assert.ok(await page.locator('.history-term-note').filter({hasText:'France'}).count());
-              assert.ok(report.geographyOccurrencesSpokenInMandarin>0);
-              assert.equal(report.englishOccurrencesSpoken+report.geographyOccurrencesSpoken,217);
+              assert.equal(report.geographyOccurrencesSpokenInMandarin,89);
+              assert.equal(report.englishOccurrencesSpoken,128);
+              assert.equal(report.englishOccurrencesSpoken+report.geographyOccurrencesSpokenInMandarin,217);
               assert.ok((await page.locator('.audio-transcript').innerText()).includes('一零六六年'));
               assert.doesNotMatch(await page.locator('.audio-transcript').innerText(),/\|[^\n]*~[^\n]*\|/);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
