@@ -1,0 +1,68 @@
+name: Verify public history v5 without modifying production
+on:
+  push:
+    branches: [history-v5-live-verification]
+    paths: ['.github/workflows/history-v5-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public HTML and exact audio bytes
+        run: |
+          set -euo pipefail
+          base='https://duspanandbrush.github.io/duan-duan'
+          for i in $(seq 1 15); do
+            if curl -fsSL --max-time 30 "$base/?v=5&check=$i" -o /tmp/live.html && cmp -s index.html /tmp/live.html; then
+              echo 'PASS public HTML matches approved main exactly'
+              break
+            fi
+            if [ "$i" = 15 ]; then echo 'Public HTML has not reached the approved version'; exit 1; fi
+            sleep 20
+          done
+          curl -fsSL --max-time 90 "$base/audio/azure-story-v1/history-overview-v5.mp3" -o /tmp/live.mp3
+          cmp audio/azure-story-v1/history-overview-v5.mp3 /tmp/live.mp3
+          echo 'PASS public MP3 matches approved audio exactly'
+          ffmpeg -v error -xerror -i /tmp/live.mp3 -f null -
+      - name: Install browser verification tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify live mobile player
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),r=require('./audio/azure-story-v1/history-overview-v5.json');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+            try{
+              const p=await browser.newPage({viewport:{width:390,height:844}});
+              await p.goto('https://duspanandbrush.github.io/duan-duan/?v=5',{waitUntil:'domcontentloaded',timeout:60000});
+              const tile=p.locator('[data-history-overview=true]');
+              assert.ok((await tile.innerText()).includes(r.track.duration));
+              await tile.click();
+              const a=p.locator('.episode-player');
+              assert.match(await a.getAttribute('src'),/history-overview-v5\.mp3$/);
+              await a.evaluate(a=>{a.preload='metadata';a.load()});
+              await p.waitForFunction(()=>document.querySelector('.episode-player').readyState>=1,{}, {timeout:30000});
+              assert.ok(Math.abs(await a.evaluate(a=>a.duration)-r.track.seconds)<5);
+              assert.equal(await p.locator('.history-chapter-jump').count(),7);
+              await p.locator('.audio-toggle').click();
+              await p.waitForFunction(()=>{const a=document.querySelector('.episode-player');return !a.paused&&a.currentTime>.1},{},{timeout:30000});
+              await p.locator('.audio-toggle').click();
+              await p.waitForFunction(()=>document.querySelector('.episode-player').paused);
+              await p.locator('.history-chapter-jump').nth(2).click();
+              await p.waitForFunction(t=>{const a=document.querySelector('.episode-player');return !a.paused&&Math.abs(a.currentTime-t)<5},r.track.chapters[2].startSeconds,{timeout:30000});
+              await p.locator('.audio-toggle').click();
+              await p.waitForFunction(()=>document.querySelector('.episode-player').paused);
+              const at=await a.evaluate(a=>a.currentTime);
+              await p.locator('.audio-back10').click();
+              await p.waitForFunction(t=>Math.abs(document.querySelector('.episode-player').currentTime-t)<1,at-10);
+              await p.locator('.audio-forward10').click();
+              await p.waitForFunction(t=>Math.abs(document.querySelector('.episode-player').currentTime-t)<1,at);
+              console.log('PASS live homepage '+r.track.duration+', exact v5 MP3, playback, pause, chapter seek, +/-10 seconds');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
