@@ -1,0 +1,542 @@
+{
+  "active": 137,
+  "intro_sha256": "7bf0c39dc07265d7f0718aece50a49ab57706fb8ab47d379d53fe9fff4f9fbf7",
+  "updated": [
+    {
+      "id": "art-02",
+      "src": "./audio/digit-years-v1/lesson-art-02.mp3",
+      "seconds": 43.992,
+      "bytes": 527904,
+      "sha256": "8f34eecf1040cae7049cad4fa961ea9a5cc1fbee6d3411d5a6141d301b003b77"
+    },
+    {
+      "id": "elect-02",
+      "src": "./audio/digit-years-v1/lesson-elect-02.mp3",
+      "seconds": 86.52,
+      "bytes": 1038240,
+      "sha256": "590aec996a20b9f2fee30595ec266625b0ff375ffd08a76ab8567ce7f9a4616e"
+    },
+    {
+      "id": "fest-03",
+      "src": "./audio/digit-years-v1/lesson-fest-03.mp3",
+      "seconds": 77.424,
+      "bytes": 929088,
+      "sha256": "e14a6f4793ce21bb3dc8de72f39ba754249b0a61d8a56a0a01339b26a0357800"
+    },
+    {
+      "id": "film-01",
+      "src": "./audio/digit-years-v1/lesson-film-01.mp3",
+      "seconds": 70.056,
+      "bytes": 840672,
+      "sha256": "da3582fca2da6be2969b16746833c007d2d18478d408f8908c5a906d308a8ca3"
+    },
+    {
+      "id": "film-02",
+      "src": "./audio/digit-years-v1/lesson-film-02.mp3",
+      "seconds": 42.672,
+      "bytes": 512064,
+      "sha256": "1c0e73a5f8c389a8934d249fbb00471e879a8a92070c137658df6ff913e5712a"
+    },
+    {
+      "id": "film-03",
+      "src": "./audio/digit-years-v1/lesson-film-03.mp3",
+      "seconds": 56.424,
+      "bytes": 677088,
+      "sha256": "8d2f0bb37d2a13c0d3daee3cc75993bb32e6499fa9dfdd34cb9d9f8a6277e656"
+    },
+    {
+      "id": "film-04",
+      "src": "./audio/digit-years-v1/lesson-film-04.mp3",
+      "seconds": 45.216,
+      "bytes": 542592,
+      "sha256": "9e5987031d3a9bdf5a7df9a422a5db6d98f957a556c09c24b69484e9aa027e4e"
+    },
+    {
+      "id": "gov-03",
+      "src": "./audio/digit-years-v1/lesson-gov-03.mp3",
+      "seconds": 66.912,
+      "bytes": 802944,
+      "sha256": "a4c68e972c178eaeac4960858fa2ccdee6ce21019eef7d81c21bef13e07cc4fd"
+    },
+    {
+      "id": "hist-01b",
+      "src": "./audio/digit-years-v1/lesson-hist-01b.mp3",
+      "seconds": 55.344,
+      "bytes": 664128,
+      "sha256": "c8e284be283fbc926fdc088d79430ced281a7f756b8de1b68145bbe241ddbc7c"
+    },
+    {
+      "id": "hist-02",
+      "src": "./audio/digit-years-v1/lesson-hist-02.mp3",
+      "seconds": 63.888,
+      "bytes": 766656,
+      "sha256": "683e706e0a2a30d572eb462f621754b5db4af0636f80cd31785d6b9594be0576"
+    },
+    {
+      "id": "hist-02a",
+      "src": "./audio/digit-years-v1/lesson-hist-02a.mp3",
+      "seconds": 68.472,
+      "bytes": 821664,
+      "sha256": "97fd1a2c9d9d39f35121f2ff102ffc3efb7380c764e511df6e78694edd33ef51"
+    },
+    {
+      "id": "hist-03",
+      "src": "./audio/digit-years-v1/lesson-hist-03.mp3",
+      "seconds": 53.856,
+      "bytes": 646272,
+      "sha256": "1853c313f5c148ac865735b21af700905e84e1d587f1c7d1e9ff3988123ff2bf"
+    },
+    {
+      "id": "hist-03a",
+      "src": "./audio/digit-years-v1/lesson-hist-03a.mp3",
+      "seconds": 79.056,
+      "bytes": 948672,
+      "sha256": "b75710f3baf8106006b419bd0a984734158f30f82531eea36e432132fbd1ce73"
+    },
+    {
+      "id": "hist-03b",
+      "src": "./audio/digit-years-v1/lesson-hist-03b.mp3",
+      "seconds": 75.336,
+      "bytes": 904032,
+      "sha256": "22694ab0d9f2520dc88059a5c04d21bf3f9d59e84cbe230f30290deebc856ca1"
+    },
+    {
+      "id": "hist-05",
+      "src": "./audio/digit-years-v1/lesson-hist-05.mp3",
+      "seconds": 59.832,
+      "bytes": 717984,
+      "sha256": "03f6f046b9f5dfa13e3c7d3cf9bd0854fb8d2425810878e819c7381550c72d8d"
+    },
+    {
+      "id": "hist-05a",
+      "src": "./audio/digit-years-v1/lesson-hist-05a.mp3",
+      "seconds": 70.968,
+      "bytes": 851616,
+      "sha256": "0158b772e18b5a45d8434b2719aa4c5ae54f3c489ad99815b5c4e42d4a28b006"
+    },
+    {
+      "id": "hist-06",
+      "src": "./audio/digit-years-v1/lesson-hist-06.mp3",
+      "seconds": 60.072,
+      "bytes": 720864,
+      "sha256": "909f9ee092de0f2a40b4e6b9728b5e9128147a69e715e6e249c0bd87e2813020"
+    },
+    {
+      "id": "hist-06a",
+      "src": "./audio/digit-years-v1/lesson-hist-06a.mp3",
+      "seconds": 76.632,
+      "bytes": 919584,
+      "sha256": "b29a0996875e34edee62ae5acff04938f807dffabc49a16c666a5aecf92ac0f2"
+    },
+    {
+      "id": "hist-07",
+      "src": "./audio/digit-years-v1/lesson-hist-07.mp3",
+      "seconds": 52.656,
+      "bytes": 631872,
+      "sha256": "b11810306aa299b643ed30bf93ef8e9a0c85c6f7f2265069f0f3698366a0f086"
+    },
+    {
+      "id": "hist-07a",
+      "src": "./audio/digit-years-v1/lesson-hist-07a.mp3",
+      "seconds": 84.912,
+      "bytes": 1018944,
+      "sha256": "c253fbe1110bac28c48bfb249d7f6d34f21231f1c37c95ac47dee71c9d31d955"
+    },
+    {
+      "id": "hist-08",
+      "src": "./audio/digit-years-v1/lesson-hist-08.mp3",
+      "seconds": 54.456,
+      "bytes": 653472,
+      "sha256": "973fb66add398cb311484fab090dbb83fa9daa01a02fcf15d961bc4de34cf667"
+    },
+    {
+      "id": "hist-08a",
+      "src": "./audio/digit-years-v1/lesson-hist-08a.mp3",
+      "seconds": 74.28,
+      "bytes": 891360,
+      "sha256": "559bdd7b4f1ae11b5f3cc44c5fc41f8f4a1154352eb3bd22d23bcc6fce1c544b"
+    },
+    {
+      "id": "hist-09",
+      "src": "./audio/digit-years-v1/lesson-hist-09.mp3",
+      "seconds": 64.224,
+      "bytes": 770688,
+      "sha256": "e6e4ab0382553f26427b852f26b3137b54ece9d62a0d46e966f7b648c907ab06"
+    },
+    {
+      "id": "hist-09a",
+      "src": "./audio/digit-years-v1/lesson-hist-09a.mp3",
+      "seconds": 82.968,
+      "bytes": 995616,
+      "sha256": "a10c3ad1e222fe7d9561ad1f96f86f3c223e83b214d895d0936359cc398116d8"
+    },
+    {
+      "id": "hist-10",
+      "src": "./audio/digit-years-v1/lesson-hist-10.mp3",
+      "seconds": 71.352,
+      "bytes": 856224,
+      "sha256": "53e096ffa2fc1661c7b8a9deb59f0f4a447842d94392778b6ea39c3c473c9e38"
+    },
+    {
+      "id": "hist-11",
+      "src": "./audio/digit-years-v1/lesson-hist-11.mp3",
+      "seconds": 66.552,
+      "bytes": 798624,
+      "sha256": "98d4e799474e92b92e13a1106b9f14c18af42965395dc961828e34128fbc3aaa"
+    },
+    {
+      "id": "hist-12",
+      "src": "./audio/digit-years-v1/lesson-hist-12.mp3",
+      "seconds": 66.072,
+      "bytes": 792864,
+      "sha256": "fa597c29d2517462f34956bccc201a37ec04f64166f42ac5f67c17d7276c67a3"
+    },
+    {
+      "id": "inv-01",
+      "src": "./audio/digit-years-v1/lesson-inv-01.mp3",
+      "seconds": 53.688,
+      "bytes": 644256,
+      "sha256": "71d5306d5ff5bf8f40903c1b1fdfeb180da42d46189a101375155fa13fdb5f72"
+    },
+    {
+      "id": "inv-02",
+      "src": "./audio/digit-years-v1/lesson-inv-02.mp3",
+      "seconds": 64.872,
+      "bytes": 778464,
+      "sha256": "0beeb70392b03d04dd2b6fb51d7fcf9ff39926f59e0a64a51e61094f95b09314"
+    },
+    {
+      "id": "inv-03",
+      "src": "./audio/digit-years-v1/lesson-inv-03.mp3",
+      "seconds": 50.976,
+      "bytes": 611712,
+      "sha256": "7a48d962a192ee1502b4d893c2244039c14600939d1884287a32cfe1ade54edb"
+    },
+    {
+      "id": "inv-06",
+      "src": "./audio/digit-years-v1/lesson-inv-06.mp3",
+      "seconds": 83.736,
+      "bytes": 1004832,
+      "sha256": "c46dd48c1731f667299084edb9a81ca5d2116469a7e12f3c23eeea958d0a7e02"
+    },
+    {
+      "id": "inv-07",
+      "src": "./audio/digit-years-v1/lesson-inv-07.mp3",
+      "seconds": 72.024,
+      "bytes": 864288,
+      "sha256": "5b5b1299ad3b99fc09f0aca27c8e3054387516cef6e70aa80685e738fee6c9e2"
+    },
+    {
+      "id": "land-02",
+      "src": "./audio/digit-years-v1/lesson-land-02.mp3",
+      "seconds": 58.68,
+      "bytes": 704160,
+      "sha256": "08908003c5c253d6d93d6cfbbe3a48bd9b004e43df77e151ee7d5fb4be241ab5"
+    },
+    {
+      "id": "law-01",
+      "src": "./audio/digit-years-v1/lesson-law-01.mp3",
+      "seconds": 46.176,
+      "bytes": 554112,
+      "sha256": "ad18487942b66a164a0c7c99d8fd3f8391d9a7c1321c3ea5eacd2b4685a902b0"
+    },
+    {
+      "id": "lit-05",
+      "src": "./audio/digit-years-v1/lesson-lit-05.mp3",
+      "seconds": 70.008,
+      "bytes": 840096,
+      "sha256": "d652e8d64ebdeb126bb9f5044909cd323ffa8460b6f090299ed8488d2edd6539"
+    },
+    {
+      "id": "music-02",
+      "src": "./audio/digit-years-v1/lesson-music-02.mp3",
+      "seconds": 40.8,
+      "bytes": 489600,
+      "sha256": "ebd916bf8c5cda17addc8d6b3d9e2292e4137c554258b080ba465f41e2e8bfaf"
+    },
+    {
+      "id": "sport-01",
+      "src": "./audio/digit-years-v1/lesson-sport-01.mp3",
+      "seconds": 63.264,
+      "bytes": 759168,
+      "sha256": "5df56ea7a454e4620a27e5732fff45c19d374186d2e64212fdf2a08aa22f17f2"
+    },
+    {
+      "id": "sport-02",
+      "src": "./audio/digit-years-v1/lesson-sport-02.mp3",
+      "seconds": 69.216,
+      "bytes": 830592,
+      "sha256": "a4e2de6a7b091f0233e437e03b85b364b8c4347d171e073cd6209028b3188a0f"
+    },
+    {
+      "id": "sport-03",
+      "src": "./audio/digit-years-v1/lesson-sport-03.mp3",
+      "seconds": 56.856,
+      "bytes": 682272,
+      "sha256": "ad17e8e69106a2b409029e3834e0206f026e31c139474541b4d5a921bc836ab3"
+    },
+    {
+      "id": "sport-04",
+      "src": "./audio/digit-years-v1/lesson-sport-04.mp3",
+      "seconds": 33.696,
+      "bytes": 404352,
+      "sha256": "7edb9c043e8661735622e327150dc522bf34a50fa22141dea78e148532e52f72"
+    },
+    {
+      "id": "sport-05",
+      "src": "./audio/digit-years-v1/lesson-sport-05.mp3",
+      "seconds": 50.808,
+      "bytes": 609696,
+      "sha256": "183251cef5a614c6a0cf53679ea3d5b5188814b726044c76b5003c5e991e911c"
+    },
+    {
+      "id": "sport-06",
+      "src": "./audio/digit-years-v1/lesson-sport-06.mp3",
+      "seconds": 58.992,
+      "bytes": 707904,
+      "sha256": "2c28a6928e14fcd5cd598edac8ce88870f31bb7a4830faca808abfe02621728a"
+    },
+    {
+      "id": "sport-08",
+      "src": "./audio/digit-years-v1/lesson-sport-08.mp3",
+      "seconds": 60.744,
+      "bytes": 728928,
+      "sha256": "bbbbe398254647942c8ca6b1efcdd4da3307c308508d2682d44cb07d3543091b"
+    },
+    {
+      "id": "sport-10",
+      "src": "./audio/digit-years-v1/lesson-sport-10.mp3",
+      "seconds": 82.512,
+      "bytes": 990144,
+      "sha256": "74c1608c43ac424dba097e91c51337fdac4c26fa281326bfd60b675ef02440a2"
+    },
+    {
+      "id": "sport-11",
+      "src": "./audio/digit-years-v1/lesson-sport-11.mp3",
+      "seconds": 75.216,
+      "bytes": 902592,
+      "sha256": "ed76f1df730b9bacf6be83dd2ee3c82be2412a15aa719a2b0a031692c1e584fb"
+    },
+    {
+      "id": "uk-02",
+      "src": "./audio/digit-years-v1/lesson-uk-02.mp3",
+      "seconds": 102.48,
+      "bytes": 1229760,
+      "sha256": "5a90e6ff95050f2a74664256bcc172b57386a5e6203ff40d6dbaa593e4411dbd"
+    },
+    {
+      "id": "uk-03",
+      "src": "./audio/digit-years-v1/lesson-uk-03.mp3",
+      "seconds": 42.576,
+      "bytes": 510912,
+      "sha256": "ae7fe2d9f4d13a69788120b0a1bdc8d522eb8559a6b48862bb65ed8945b31e9a"
+    },
+    {
+      "id": "world-01",
+      "src": "./audio/digit-years-v1/lesson-world-01.mp3",
+      "seconds": 44.424,
+      "bytes": 533088,
+      "sha256": "053b3fbbb5e48063653bd594f2a1fda158cb7e79af66b7adc143f4617f950145"
+    },
+    {
+      "id": "topic-2.2",
+      "src": "./audio/digit-years-v1/topic-2-2.mp3",
+      "seconds": 144.624,
+      "bytes": 1735820,
+      "sha256": "81b554950132686f033a36444d61aa6c4dc5b09e21614f60a86b28e04393499c"
+    },
+    {
+      "id": "topic-4.2",
+      "src": "./audio/digit-years-v1/topic-4-2.mp3",
+      "seconds": 926.328,
+      "bytes": 11116268,
+      "sha256": "b70e3a0d0725aa372da0b206b83b0e915fd271660e9935f1f02a7813f601ccea"
+    },
+    {
+      "id": "topic-4.3",
+      "src": "./audio/digit-years-v1/topic-4-3.mp3",
+      "seconds": 158.88,
+      "bytes": 1906892,
+      "sha256": "9734c96a34367094698799810fcb48f05b860bcacb3457bbd1a5d4e24c6ea91f"
+    },
+    {
+      "id": "topic-4.4",
+      "src": "./audio/digit-years-v1/topic-4-4.mp3",
+      "seconds": 260.4,
+      "bytes": 3125132,
+      "sha256": "4ddcb18fdc33f2ceceb0c4f9878e05c5646e9436bdc710ea2a4c995e4c2fe1db"
+    },
+    {
+      "id": "topic-4.5",
+      "src": "./audio/digit-years-v1/topic-4-5.mp3",
+      "seconds": 119.256,
+      "bytes": 1431404,
+      "sha256": "3285e7baff33377c60d0f66522a85723686ff3a578227743925cac24fdc377d1"
+    },
+    {
+      "id": "topic-4.6",
+      "src": "./audio/digit-years-v1/topic-4-6.mp3",
+      "seconds": 135.744,
+      "bytes": 1629260,
+      "sha256": "a8e8766ddca01a13784cbbea70f846ea48d7ed17e85b10aa1300cf980e51e521"
+    },
+    {
+      "id": "topic-4.7",
+      "src": "./audio/digit-years-v1/topic-4-7.mp3",
+      "seconds": 646.92,
+      "bytes": 7763372,
+      "sha256": "525575a07f8b27cee13dcae281dd15368557f80ca14e461de90785c0b0b79729"
+    },
+    {
+      "id": "topic-4.8",
+      "src": "./audio/digit-years-v1/topic-4-8.mp3",
+      "seconds": 177.576,
+      "bytes": 2131244,
+      "sha256": "0d90106635b7e42544a85b114d106dacf302e0f8e6200115bc110cddd7cd1c8c"
+    },
+    {
+      "id": "topic-5.2",
+      "src": "./audio/digit-years-v1/topic-5-2.mp3",
+      "seconds": 128.424,
+      "bytes": 1541420,
+      "sha256": "0fb4e5afef39705247b0bcd733e99c24d0773fcb56af1ee4730f52af5f63b082"
+    },
+    {
+      "id": "topic-5.3",
+      "src": "./audio/digit-years-v1/topic-5-3.mp3",
+      "seconds": 205.056,
+      "bytes": 2461004,
+      "sha256": "2ec35e904cb6ecedeabca73d84839bcf7c3551fd8bf34d11d13bb93ba2745b63"
+    },
+    {
+      "id": "topic-5.4",
+      "src": "./audio/digit-years-v1/topic-5-4.mp3",
+      "seconds": 96.984,
+      "bytes": 1164140,
+      "sha256": "d044f4a6adf1923b1cc4efcb21d72ebc9b25453df4a79013b9a9061db371bf55"
+    },
+    {
+      "id": "topic-5.5",
+      "src": "./audio/digit-years-v1/topic-5-5.mp3",
+      "seconds": 46.176,
+      "bytes": 554444,
+      "sha256": "223366f5ad15092aeeb5dc30e9dc2482f2454c29ce1a98c73da289907f00c203"
+    },
+    {
+      "id": "topic-5.7",
+      "src": "./audio/digit-years-v1/topic-5-7.mp3",
+      "seconds": 44.424,
+      "bytes": 533420,
+      "sha256": "54a51f629741106e7dcece31d410d0bb4c7af5af44cb1fe06fd674538c57c87b"
+    },
+    {
+      "id": "story-3.3",
+      "src": "./audio/digit-years-v1/global-power.mp3",
+      "seconds": 1231.008,
+      "bytes": 14772428,
+      "sha256": "0ac4fe8439d287786ea1e047cdecb16c9f60e276a8163d884d6c96688a4b0c2a"
+    },
+    {
+      "id": "story-3.5",
+      "src": "./audio/digit-years-v1/middle-ages.mp3",
+      "seconds": 586.968,
+      "bytes": 7043948,
+      "sha256": "6f4850cddb1980952baf5cdefa8960ff83b04d443ad3278b3fe7e5f22ed2ee78"
+    },
+    {
+      "id": "story-3.6",
+      "src": "./audio/digit-years-v1/tudors-stuarts.mp3",
+      "seconds": 985.824,
+      "bytes": 11830220,
+      "sha256": "e7f75ce27e71696586901605e4a9a69d6ccc9399c4b601311b069c74042f1c94"
+    },
+    {
+      "id": "story-3.7",
+      "src": "./audio/digit-years-v1/early-britain.mp3",
+      "seconds": 640.368,
+      "bytes": 7684748,
+      "sha256": "f41c60c78f8fba6469377d8eadf9082449a4b95007813d7f74d8d4db5af195e3"
+    },
+    {
+      "id": "story-complete-history",
+      "src": "./audio/digit-years-v1/complete-british-history.mp3",
+      "seconds": 4960.488,
+      "bytes": 59526188,
+      "sha256": "f7b716f9ab0d014090a16f981afd460a78fdc2fec81fdfe1a40aad1a9c96d7ce"
+    }
+  ],
+  "unchanged": [
+    "values-03",
+    "values-01",
+    "values-04",
+    "values-05",
+    "values-02",
+    "values-06",
+    "uk-01",
+    "gov-01",
+    "parl-01",
+    "gov-02",
+    "elect-01",
+    "elect-03",
+    "sport-07",
+    "sport-09",
+    "inv-04",
+    "inv-05",
+    "hist-01a",
+    "hist-01",
+    "hist-04",
+    "hist-04a",
+    "law-02",
+    "community-01",
+    "community-02",
+    "community-03",
+    "fest-01",
+    "fest-02",
+    "religion-01",
+    "religion-02",
+    "lit-01",
+    "lit-02",
+    "lit-03",
+    "lit-04",
+    "lit-06",
+    "poem-01",
+    "poem-02",
+    "poem-03",
+    "music-01",
+    "music-03",
+    "culture-01",
+    "culture-02",
+    "art-01",
+    "art-03",
+    "design-01",
+    "arch-01",
+    "arch-02",
+    "land-01",
+    "leisure-01",
+    "story-history-overview",
+    "story-3.4",
+    "story-3.2",
+    "topic-1.2",
+    "topic-1.3",
+    "topic-1.4",
+    "topic-5.6",
+    "topic-5.8",
+    "audio-values-01",
+    "audio-overview-what-is-the-uk",
+    "audio-overview-arts-and-culture",
+    "audio-overview-customs-and-traditions",
+    "audio-overview-leisure",
+    "audio-overview-places-of-interest",
+    "audio-overview-religion",
+    "audio-overview-sport",
+    "audio-overview-uk-today",
+    "audio-overview-development-of-democracy",
+    "audio-overview-british-constitution",
+    "audio-overview-fundamental-principles",
+    "audio-overview-respecting-the-law",
+    "audio-overview-government-and-devolution",
+    "audio-overview-international-institutions",
+    "audio-overview-role-in-community"
+  ],
+  "speech": "Mandarin calendar years expressed as digit characters; original English spans and visible transcripts retained. Native listening review pending."
+}
