@@ -1,0 +1,46 @@
+name: Render all active Mandarin digit-year audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [digit-years-audio-v1]
+    paths:
+      - 'scripts/render_digit_years.py'
+      - '.github/workflows/digit-years-audio.yml'
+permissions:
+  contents: write
+concurrency:
+  group: digit-years-audio-v1
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all active speech scripts
+        run: python3 scripts/render_digit_years.py --preflight
+      - name: Install verification tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          command -v ffprobe
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Render and verify changed recordings and dependent continuous tracks
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/render_digit_years.py
+      - name: Verify mobile audio, lessons, quizzes, and saved progress
+        run: node scripts/azure-audio-smoke.cjs index.html
+      - name: Upload technical validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: digit-years-audio-validation
+          path: audio/digit-years-v1/validation.json
+      - name: Store verified candidate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html audio/digit-years-v1
+          git commit -m "Render verified Mandarin digit-year audio for all affected tracks"
+          git push origin HEAD:refs/heads/digit-years-audio-v1
